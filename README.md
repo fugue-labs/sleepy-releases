@@ -16,39 +16,17 @@ The trust boundary is the product:
 - Every benchmark is guarded by the project's correctness tests, and the final
   champion is re-verified immediately before it can be written.
 - The provider-neutral executor/job protocol is the supported product contract.
-  MCP sampling is end-of-life and remains only as an explicit compatibility
-  adapter outside the code-blind product claim.
+  The hosted MCP endpoint is for source-free inspection only.
 
 This public repository distributes the proprietary companion client. Binaries
 are licensed under the [Sleepy Binary License Agreement](EULA.md).
 
 ## Quick start
 
-Sign in, create a workspace API key, install a reviewed release, configure your
-local model provider, and run the readiness check from a Go checkout:
-
-```bash
-open https://sleepy.run/signup
-open https://sleepy.run/workspace
-export SLEEPY_TOKEN=slpy_...
-sleepy doctor --project --server https://sleepy.run
-```
-
-Start a hosted run:
-
-```bash
-sleepy worker \
-  --target ./sort.go \
-  --server https://sleepy.run \
-  --eval benchmark:BenchmarkSort1000 \
-  --population 10 \
-  --generations 20
-```
-
-The worker computes and binds the evaluator contract, creates the code-blind
-hosted run, generates candidates with your configured model, evaluates them
-locally behind the restore transaction, and reports only authenticated
-source-free decisions.
+Follow the [first-run guide](https://sleepy.run/start) to install the CLI, connect
+a model provider, and try a disposable Go sample. The guide supplies the target
+and benchmark for the project check and worker. You can run the sample’s tests
+and benchmark without a Sleepy account or Docker.
 
 To optimize changed benchmarked Go files and open an evidence-bearing,
 policy-gated pull request through your authenticated GitHub CLI:
@@ -76,24 +54,20 @@ less install.sh
 SLEEPY_VERSION="${version}" sh install.sh
 ```
 
-Or install with Homebrew:
-
-```bash
-brew install fugue-labs/tap/sleepy
-```
-
 Release archives support macOS (Apple Silicon and Intel) and Linux (amd64 and
-arm64). Every archive is checksum-bound; current sealed releases also include
-SBOM, provenance, manifest, and Sigstore verification material.
+arm64). Verify the archive against the checksum file attached to the release.
 
 ## Observe and audit
 
 ```bash
 sleepy watch <run-id> --server https://sleepy.run
 sleepy status <run-id> --server https://sleepy.run
-sleepy export <run-id> --server https://sleepy.run --lineage
-sleepy export <run-id> --server https://sleepy.run --pareto
+sleepy export <run-id> --lineage
+sleepy export <run-id> --pareto
 ```
+
+Run exports on the executor that ran the campaign; the hosted service does not
+receive raw evidence.
 
 Cancellation is distinct from convergence: a cancelled run remains available
 for export but never auto-applies its current champion.
