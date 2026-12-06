@@ -21,6 +21,22 @@ The trust boundary is the product:
 This public repository distributes the proprietary companion client. Binaries
 are licensed under the [Sleepy Binary License Agreement](EULA.md).
 
+## Verify a Go patch offline
+
+Already have a candidate? With Sleepy 0.8.7 or later, start with:
+
+```bash
+sleepy verify --help
+```
+
+Run from the root of a flat, standard-library-only Go module. Supply the
+target file, a replacement outside the checkout, one exact benchmark, and an
+existing local Docker Unix socket. See the [offline verifier guide](https://sleepy.run/llms.txt)
+for the supported toolchain and evaluator image.
+
+Verification does not need a Sleepy account, workspace key, or model provider.
+It returns a machine-readable verdict and does not apply the patch.
+
 ## Quick start
 
 Follow the [first-run guide](https://sleepy.run/start) to install the CLI, connect
